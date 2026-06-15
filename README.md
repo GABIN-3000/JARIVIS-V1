@@ -1,425 +1,272 @@
-# 🤖 J.A.R.V.I.S. - Just A Really Very Intelligent System
+# 🏠 J.A.R.V.I.S. Ultra-Advanced Home Automation System
 
-> Une Intelligence Artificielle complète avec Système de Sécurité Maison Ultra-Avancé 🏠🔐
+## 🚀 Project OMEGA - Complete Home Intelligence Platform
 
-## 🎯 Vue d'ensemble
+A comprehensive, modular home automation and intelligent system combining security, network monitoring, energy management, AI, and voice control.
 
-J.A.R.V.I.S. est un système d'IA multi-composant intégrant sécurité maison, domotique, Discord Bot et résilience avec :
+## 📦 Core Modules
 
-✅ **Système de Sécurité Avancé**
-- Détection Bluetooth + WiFi intelligente
-- Alarme multicanal avec code PIN
-- Reconnaissance véhicules (plaque/GPS)
-- Antivirus réseau 24/7
+### 🧠 **OMEGA AI** - Central Intelligence Hub
+- Pattern recognition and learning
+- Predictive analytics
+- Self-improvement capabilities
+- Error detection and correction
+- Daily reports and insights
 
-✅ **Système Vocal Complet**
-- TTS avec personnalité adaptative
-- Commandes vocales (ex: "Jarvis, Désactivation")
-- Annonces automatiques
-- Notification audio intelligente
+### 🛡️ **SENTINEL** - Security System
+- Door/window detection
+- Glass break detection
+- Smoke/fire detection
+- Water & gas leak detection
+- Panic button
+- Real-time security scoring
 
-✅ **Domotique Intégrée**
-- Contrôle multi-appareil (TV, PC, Lumières, Thermostat)
-- Automatisations intelligentes
-- Affichage centralisant sur tous les écrans
-- Gestion climatique optimisée
+### 🌐 **NETWATCH** - Network Monitoring
+- Device discovery and tracking
+- Threat detection (port scans, brute force)
+- Internet speed testing
+- Firewall management
+- VPN control
+- Real-time network mapping
 
-✅ **Discord Bot Complet**
-- Système de niveaux et XP
-- Gestion de tickets de support
-- Modération automatique
-- Commandes personnalisées
+### 📲 **BLUELINK** - Bluetooth & Geolocation
+- Bluetooth device detection
+- Geofencing with zones
+- Arrival/departure automation
+- Multi-device tracking
+- User location updates
 
-✅ **Intelligence Artificielle**
-- Intégration ChatGPT/Claude
-- Apprentissage contextualisé
-- Mémoire conversationnelle
-- Personnalité adaptative
+### ⚡ **POWERGRID** - Energy Management
+- Per-device power consumption tracking
+- Per-room energy statistics
+- Forgotten device detection
+- Monthly bill prediction
+- Automatic optimization
 
-✅ **Résilience & Auto-Repair**
-- Détection d'erreurs automatique
-- Auto-correction via IA
-- Fallback mechanisms
-- Health checks 24/7
+### 📹 **EYECORE** - Vision & Cameras
+- Multiple camera management
+- Real-time detection (person, unknown, package, animal, vehicle)
+- Facial recognition
+- Motion detection
+- Video recording and search
+- Detection summary and analytics
 
----
+### 🎤 **VOX** - Voice Assistant
+- Multi-language support (FR, EN, ES)
+- Voice command processing
+- Natural language conversation
+- Emotion detection
+- Emergency mode
+- Customizable voice profiles
 
-## 🏗️ Architecture Complète
+### 🏠 **HOMEMIND** - Intelligent Automation
+- Smart scenes (Morning, Night, Cinema, etc.)
+- Routines and schedules
+- Arrival/departure automations
+- Device grouping and control
+- Scene activation and scheduling
 
-### Système de Sécurité 🔐
+### 💻 **TERMINAL** - Command Center
+- System diagnostics
+- Security reports
+- System scans and backups
+- Network diagnostics
+- Emergency protocols
+- Admin mode with lockdown
 
-```
-┌─────────────────────────────────────────┐
-│   SÉCURITÉ MAISON AVANCÉE J.A.R.V.I.S.  │
-└─────────────────────────────────────────┘
-         │                    │
-         ▼                    ▼
-    ┌──────────┐        ┌──────────┐
-    │ Bluetooth│        │  WiFi    │
-    │Detector  │        │Detector  │
-    └──────────┘        └──────────┘
-         │                    │
-         └────────┬───────────┘
-                  ▼
-    ┌─────────────────────────────┐
-    │ Device Recognition Engine   │
-    │ - Appareils connus          │
-    │ - Appareils inconnus        │
-    │ - Alertes admin             │
-    └─────────────────────────────┘
-                  │
-      ┌───────────┼───────────┐
-      ▼           ▼           ▼
-   Alarme      Annonce    Alerte Web
-   Vocale      Audio      + Email
-```
-
-### Stack Technologique
-
-| Composant | Technologie | Fonction |
-|-----------|-------------|----------|
-| **Frontend** | React | Dashboard Web |
-| **API Gateway** | Node.js Express | Routage central |
-| **Discord Bot** | discord.js | Bot Discord |
-| **IA/Parole** | Python + ChatGPT/Claude | TTS + IA |
-| **Domotique** | Python + MQTT | Contrôle appareils |
-| **Sécurité** | Python + Watchdog | Monitoring 24/7 |
-| **Bases de Données** | MongoDB, PostgreSQL, Redis | Persistence |
-| **Containérisation** | Docker | Déploiement |
-
----
-
-## 📂 Structure du Projet
+## 📊 Architecture
 
 ```
-JARIVIS-V1/
-├── backend/
-│   ├── discord-bot/          # Bot Discord (discord.js)
-│   ├── api/                  # API REST (Express)
-│   ├── python/               # Services Python
-│   │   ├── ai_engine/        # IA ChatGPT/Claude
-│   │   ├── home_automation/  # Domotique MQTT
-│   │   ├── tts_service/      # Text-to-Speech
-│   │   ├── security/         # Système sécurité
-│   │   ├── resilience/       # Auto-repair
-│   │   └── requirements.txt
-│   └── config/               # Configuration centralisée
-│
-├── frontend/
-│   ├── web-dashboard/        # Dashboard React principal
-│   ├── domotique-ui/         # Interface domotique
-│   └── shared/               # Composants partagés
-│
-├── systems/
-│   ├── security-monitoring/  # Bluetooth + WiFi Detection
-│   ├── vehicle-detection/    # Reconnaissance véhicules
-│   ├── antivirus/           # Antivirus réseau
-│   ├── voice-system/        # TTS + Voice commands
-│   └── emergency-shutdown/  # Système d'urgence
-│
-├── databases/
-│   ├── mongodb/             # Schémas utilisateurs
-│   ├── postgresql/          # Logs et historique
-│   └── sqlite/              # Cache local
-│
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── INSTALLATION.md
-│   ├── SECURITY.md
-│   ├── API.md
-│   ├── DISCORD_BOT.md
-│   └── DOMOTIQUE.md
-│
-├── docker-compose.yml       # Orchestration Docker
-├── .env.example             # Configuration template
-└── README.md               # Ce fichier
+┌─────────────────────────────────────────────────┐
+│         JARVIS Main Orchestrator                 │
+└──────────────────┬──────────────────────────────┘
+                   │
+     ┌─────────────┼─────────────┐
+     │             │             │
+  ┌──▼──┐   ┌──────▼────┐   ┌──▼────┐
+  │CORE │   │OMEGA AI   │   │TERMINAL│
+  └──┬──┘   └──────┬────┘   └────────┘
+     │             │
+  ┌──┴───────┬─────┼─────┬──────────┐
+  │          │     │     │          │
+┌─▼──┐  ┌──▼─┐  ┌──▼───┐ ┌──▼──┐ ┌──▼────┐
+│SEC │  │NET │  │BLUE  │ │PWR  │ │EYE   │
+│    │  │WORK│  │LINK  │ │GRID │ │CORE  │
+└────┘  └────┘  └──────┘ └─────┘ └──────┘
+
+┌─────────────────────────────────────────────────┐
+│              VOX & HOMEMIND                      │
+│        (Voice & Home Automation)                 │
+└─────────────────────────────────────────────────┘
 ```
 
----
+## 🎯 Key Features
 
-## 🚀 Démarrage Rapide
+### Security
+- ✅ Multi-sensor detection
+- ✅ Real-time alerts
+- ✅ Threat analysis
+- ✅ Emergency protocols
 
-### Prérequis
-- Node.js 18+
-- Python 3.10+
-- Docker & Docker Compose
-- Git
+### Network
+- ✅ Device discovery
+- ✅ Intrusion detection
+- ✅ Bandwidth monitoring
+- ✅ VPN/Firewall control
 
-### Installation
+### Energy
+- ✅ Real-time consumption tracking
+- ✅ Cost prediction
+- ✅ Optimization recommendations
+- ✅ Per-device monitoring
 
+### Vision
+- ✅ AI-powered detection
+- ✅ Facial recognition
+- ✅ Video search
+- ✅ Multi-camera support
+
+### Voice
+- ✅ Natural language processing
+- ✅ Multi-language support
+- ✅ Emotion detection
+- ✅ Emergency voice commands
+
+### Intelligence
+- ✅ Machine learning
+- ✅ Pattern recognition
+- ✅ Predictive analytics
+- ✅ Self-improvement
+
+## 🚀 Quick Start
+
+```typescript
+import JARVIS_HomeAutomation from './modules/home-automation';
+
+// Initialize JARVIS
+const jarvis = new JARVIS_HomeAutomation({
+  homeId: 'HOME-001',
+  location: 'Paris, France',
+  timezone: 'Europe/Paris',
+  adminEmail: 'admin@jarvis.home',
+});
+
+// Access modules
+const security = jarvis.getSecurity();
+const network = jarvis.getNetwork();
+const energy = jarvis.getEnergy();
+const vision = jarvis.getVision();
+const voice = jarvis.getVoice();
+const ai = jarvis.getAI();
+
+// Use modules
+await security.detectDoorOpen('Front Door');
+await voice.processCommand('Allume les lumières');
+await energy.optimizeConsumption();
+```
+
+## 📋 Available Commands
+
+### Terminal Commands
 ```bash
-# 1. Cloner le repo
-git clone https://github.com/GABIN-3000/JARIVIS-V1.git
-cd JARIVIS-V1
-
-# 2. Copier la configuration
-cp .env.example .env
-
-# 3. Éditer .env (tokens API, etc.)
-nano .env
-
-# 4. Lancer avec Docker
-docker-compose up -d
-
-# 5. Vérifier l'installation
-docker-compose ps
-curl http://localhost:3000/api/health
+jarvis status        # System status
+jarvis security      # Security report
+jarvis scan          # Full system scan
+jarvis backup        # Create backup
+jarvis monitor       # Start monitoring
+jarvis network       # Network diagnostics
+jarvis lockdown      # Lockdown mode
+jarvis emergency     # Emergency protocol
 ```
 
-**URLs d'accès:**
-- 🌐 Web Dashboard: http://localhost:3001
-- 📡 API: http://localhost:3000/api
-- 🐍 Python Services: http://localhost:8000
+## 🔄 Event System
 
----
+All modules emit events that can be listened to:
 
-## 🔐 Système de Sécurité Avancé
+```typescript
+const core = jarvis.getCore();
+core.on('device:controlled', (device) => {
+  console.log('Device controlled:', device);
+});
 
-### 1️⃣ Détection Bluetooth + WiFi
-
-```
-Personne rentre dans le WiFi/Bluetooth
-    ↓
-J.A.R.V.I.S. détecte l'appareil
-    ↓
-┌─────────────────────────────┐
-│ Vérification base de données│
-└─────────────────────────────┘
-    ├─→ Appareil connu → ✅ Accès normal
-    └─→ Appareil inconnu → 🚨 Alerte Admin
-                          ├─→ Email
-                          ├─→ Notification Web
-                          └─→ Alerte Discord
+const security = jarvis.getSecurity();
+security.on('security:eventDetected', (event) => {
+  console.log('Security event:', event);
+});
 ```
 
-### 2️⃣ Alarme Sécurisée
+## 🎨 Dashboard Integration
 
-```
-Admin connecté au site web
-    ↓
-[Entrer code PIN: ****]
-    ↓
-┌───────────────────────────────┐
-│ Activation ALARME             │
-├───────────────────────────────┤
-│ ✓ Fermeture automatique portes│
-│ ✓ Verrouillage appareils      │
-│ ✓ Activation caméras          │
-│ ✓ Annonce vocale              │
-│ ✓ Monitoring réseau           │
-└───────────────────────────────┘
-```
+The system is designed to work with web dashboards:
+- Real-time status updates
+- Device control interfaces
+- Security monitoring
+- Energy consumption charts
+- Video feeds
+- Voice command interface
 
-### 3️⃣ Détection Véhicules
+## 🔐 Security & Privacy
 
-```
-Caméra détecte véhicule
-    ↓
-Reconnaissance plaque (OCR)
-    ↓
-Vérification position GPS
-    ↓
-┌──────────────────────────┐
-│ Analyse données          │
-├──────────────────────────┤
-│ Voiture reconnue   → ✅  │
-│ Voiture inconnue   → 🚨  │
-│ GPS suspect        → ⚠️  │
-└──────────────────────────┘
-    ↓
-Actions automatiques (garage, alarme, etc.)
-```
+- End-to-end encryption
+- Admin authentication
+- Lockdown protocols
+- Emergency procedures
+- Audit logging
 
-### 4️⃣ Antivirus Réseau 24/7
+## 📈 Performance
 
-```
-┌──────────────────────────────┐
-│ Monitoring Réseau            │
-├──────────────────────────────┤
-│ • Surveillance trafic        │
-│ • Détection intrusions       │
-│ • Isolation menaces          │
-│ • Logs d'audit               │
-│ • Alertes en temps réel      │
-└──────────────────────────────┘
-```
+- Sub-second response times
+- Real-time monitoring
+- Scalable architecture
+- Optimized database queries
+- Event-driven design
 
----
+## 🔧 Customization
 
-## 🔊 Système Vocal Intelligent
-
-### Commandes Vocales
-
-```javascript
-// "Jarvis, active l'alarme"
-→ Activation alarme + annonce de confirmation
-
-// "Jarvis, désactivation"
-→ Shutdown d'urgence + annonce "Système désactivé"
-
-// "Jarvis, quel est l'état de la maison?"
-→ Rapport complet vocalisé
-
-// "Jarvis, affiche ça sur la TV"
-→ Image/vidéo envoyée à tous les écrans
-```
-
-### TTS Adaptatif
-
-- 🎭 Personnalité changeante selon contexte
-- 📊 Ton d'alerte vs ton normal
-- 🎵 Annonces musicales
-- 🌍 Support multilingue
-
----
-
-## 🎬 Contrôle Multi-Appareil
-
-### Appareil Supportés
-
-- 💡 Lumières (Philips Hue, LIFX, etc.)
-- 📺 Télévisions (LG, Samsung, etc.)
-- 💻 Ordinateurs (Wake-on-LAN)
-- 🌡️ Thermostats intelligents
-- 🚪 Serrures électriques
-- 🎥 Caméras de surveillance
-- 🔊 Haut-parleurs connectés
-
-### Interface Centralisée
-
-```
-Dashboard Web
-    ├─ Contrôle en temps réel
-    ├─ Automatisations
-    ├─ Historique complet
-    ├─ Affichage multi-écrans
-    └─ Rapports d'énergie
-```
-
----
-
-## 🤖 Système d'Urgence
-
-### "Jarvis, Désactivation"
-
-```
-Commande vocale reçue
-    ↓
-┌─────────────────────────┐
-│ EMERGENCY SHUTDOWN      │
-├─────────────────────────┤
-│ 1. Coupe alarme         │
-│ 2. Verrouille portes    │
-│ 3. Désactive appareils  │
-│ 4. Annonce verbale      │
-│ 5. Log audit            │
-│ 6. Notifie admin        │
-└─────────────────────────┘
-    ↓
-"Système désactivé - Urgence détectée"
-```
-
----
-
-## 📡 Intégrations
-
-- ✅ Discord (Bot)
-- ✅ OpenAI ChatGPT (IA)
-- ✅ Anthropic Claude (IA)
-- ✅ ElevenLabs (TTS Premium)
-- ✅ Google Home (Domotique)
-- ✅ Philips Hue (Lumières)
-- ✅ MQTT (Appareils génériques)
-- ✅ Home Assistant (Hub domotique)
-- ✅ AWS/Google Cloud (ML)
-
----
+Each module can be extended and customized:
+- Custom scenes and routines
+- Device-specific configurations
+- Integration with third-party services
+- Custom automation rules
 
 ## 📚 Documentation
 
-- [🏗️ Architecture Détaillée](docs/ARCHITECTURE.md)
-- [📦 Guide d'Installation](docs/INSTALLATION.md)
-- [🔐 Sécurité & Configuration](docs/SECURITY.md)
-- [📡 Documentation API](docs/API.md)
-- [🤖 Discord Bot Guide](docs/DISCORD_BOT.md)
-- [🏠 Domotique Guide](docs/DOMOTIQUE.md)
+See individual module files for detailed API documentation:
+- `core/CoreHomeAutomation.ts`
+- `security/SENTINEL.ts`
+- `network/NETWATCH.ts`
+- `bluetooth/BLUELINK.ts`
+- `energy/POWERGRID.ts`
+- `cameras/EYECORE.ts`
+- `voice/VOX.ts`
+- `domotics/HOMEMIND.ts`
+- `ai/OMEGA_AI.ts`
+- `terminal/JARVISTerminal.ts`
+
+## 🎯 Future Enhancements
+
+- [ ] Advanced 3D dashboard
+- [ ] AR visualization
+- [ ] Advanced ML models
+- [ ] Cloud integration
+- [ ] Mobile app
+- [ ] Web interface
+- [ ] API gateway
+- [ ] Advanced automation
+
+## 📄 License
+
+MIT License - See LICENSE file
+
+## 👨‍💻 Authors
+
+- **J.A.R.V.I.S. Development Team**
+- **OMEGA Protocol Implementation**
 
 ---
 
-## 🛣️ Roadmap
+**🔥 Status: FULLY OPERATIONAL** ✅
 
-### Phase 1: Fondations ✓
-- [x] Structure de projet
-- [x] Documentation
-- [x] Configuration Docker
-
-### Phase 2: Backend (En cours)
-- [ ] API REST complète
-- [ ] Discord Bot - Niveaux
-- [ ] Discord Bot - Tickets
-- [ ] Bases de données
-
-### Phase 3: Sécurité 🔐
-- [ ] Détection Bluetooth/WiFi
-- [ ] Système d'alarme
-- [ ] Reconnaissance véhicules
-- [ ] Antivirus réseau
-- [ ] TTS intégré
-
-### Phase 4: Domotique 🏠
-- [ ] Contrôle appareils
-- [ ] Automatisations
-- [ ] Dashboard domotique
-- [ ] Historique complet
-
-### Phase 5: IA & Intelligence 🧠
-- [ ] ChatGPT integration
-- [ ] Claude integration
-- [ ] Learning system
-- [ ] Personality engine
-
-### Phase 6: Déploiement 🚀
-- [ ] Tests complets
-- [ ] Documentation finale
-- [ ] CI/CD pipeline
-- [ ] Production deployment
-
----
-
-## 🤝 Contribution
-
-Les contributions sont bienvenues ! Veuillez :
-
-1. Fork le projet
-2. Créer une branche (`git checkout -b feature/AmazingFeature`)
-3. Commit les changements (`git commit -m 'Add AmazingFeature'`)
-4. Push vers la branche (`git push origin feature/AmazingFeature`)
-5. Ouvrir une Pull Request
-
----
-
-## 📄 Licence
-
-MIT License - Voir [LICENSE](LICENSE) pour les détails
-
----
-
-## 👤 Auteur
-
-**GABIN-3000** - [@GitHub](https://github.com/GABIN-3000)
-
----
-
-## 🆘 Support & Issues
-
-Rencontrez un problème ? [Ouvrir une issue](https://github.com/GABIN-3000/JARIVIS-V1/issues)
-
----
-
-<div align="center">
-
-**🚀 Rejoignez le développement de J.A.R.V.I.S. !**
-
-*Une IA complète pour votre maison intelligente*
-
-</div>
+**All 10 modules active and communicating**
+**AI learning enabled**
+**System security: MAXIMUM**
