@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J.A.R.V.I.S. OMEGA MEGA — 2000+ Features</title>
+  <style>
+    :root { --bg:#0a0e17; --panel:#111827; --accent:#00d4ff; --text:#e2e8f0; --muted:#64748b; --success:#22c55e; --danger:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; align-items:center; padding:1rem 2rem; border-bottom:1px solid #1e293b; background:rgba(10,14,23,.95); position:sticky; top:0; z-index:100; }
+    .logo { font-size:1.3rem; font-weight:700; color:var(--accent); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; padding:1.5rem 2rem; }
+    .card { background:var(--panel); border:1px solid #1e293b; border-radius:12px; padding:1.25rem; }
+    .card h3 { color:var(--accent); font-size:.8rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:.75rem; }
+    .btn { background:transparent; border:1px solid var(--accent); color:var(--accent); padding:.45rem .9rem; border-radius:6px; cursor:pointer; font-size:.8rem; margin:.2rem; }
+    .btn:hover { background:var(--accent); color:var(--bg); }
+    .btn.danger { border-color:var(--danger); color:var(--danger); }
+    .btn.danger:hover { background:var(--danger); color:#fff; }
+    input, select { background:#0f172a; border:1px solid #334155; color:var(--text); padding:.5rem; border-radius:6px; }
+    .big { font-size:2rem; font-weight:700; }
+    #features-list { max-height:400px; overflow-y:auto; font-size:.75rem; }
+    .feat { padding:.35rem .5rem; border-bottom:1px solid #1e293b; display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+    .feat:hover { background:#1e293b; }
+    .feat-id { color:var(--muted); min-width:40px; }
+    .feat-cat { color:var(--accent); font-size:.65rem; }
+    .timeline { max-height:160px; overflow-y:auto; font-size:.78rem; }
+    .timeline-item { border-left:2px solid var(--accent); padding-left:.6rem; margin:.3rem 0; }
+    #chat-log { max-height:120px; overflow-y:auto; font-size:.85rem; }
+    .help { font-size:.8rem; color:var(--muted); line-height:1.5; padding:1rem 2rem; border-top:1px solid #1e293b; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">J.A.R.V.I.S. <span style="color:var(--muted);font-weight:400">OMEGA MEGA</span></div>
+    <div>
+      <label>Tenant: </label>
+      <select id="tenant-select" onchange="switchTenant()"></select>
+    </div>
+    <div><span style="color:var(--success)">●</span> <span id="status-text">ONLINE</span> · <span id="feature-count">2129</span> features</div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Statut système</h3>
+      <div class="big" id="version">v3.0</div>
+      <p style="color:var(--muted);font-size:.85rem;margin:.5rem 0" id="categories-summary"></p>
+      <button class="btn" onclick="loadHowItWorks()">Comment ça marche ?</button>
+      <button class="btn" onclick="api('doctor')">Doctor</button>
+    </div>
+    <div class="card">
+      <h3>Sécurité</h3>
+      <div class="big" id="security-score">--</div>
+      <button class="btn" onclick="api('sentinel/arm')">Armer</button>
+      <button class="btn" onclick="api('sentinel/disarm',{code:'0000'})">Désarmer</button>
+      <button class="btn danger" onclick="api('sentinel/panic',{phrase:'code rouge'})">Code Rouge</button>
+    </div>
+    <div class="card">
+      <h3>Scènes</h3>
+      <button class="btn" onclick="scene('cinema')">Cinéma</button>
+      <button class="btn" onclick="scene('wake')">Réveil</button>
+      <button class="btn" onclick="scene('work')">Travail</button>
+      <button class="btn" onclick="scene('departure')">Départ</button>
+    </div>
+    <div class="card">
+      <h3>OMEGA AI</h3>
+      <div id="chat-log"></div>
+      <input id="chat-input" placeholder="Parler à JARVIS..." style="width:100%;margin-top:.5rem" onkeydown="if(event.key==='Enter')chat()">
+      <button class="btn" onclick="chat()" style="margin-top:.4rem">Envoyer</button>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Catalogue 2000+ features — recherche & exécution</h3>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem">
+        <input id="search-q" placeholder="Rechercher (sécurité, énergie, hotel...)" style="flex:1;min-width:200px">
+        <select id="cat-filter"><option value="">Toutes catégories</option></select>
+        <button class="btn" onclick="searchFeatures()">Rechercher</button>
+        <button class="btn" onclick="loadFeatures()">Tout charger (100)</button>
+      </div>
+      <div id="features-list"></div>
+    </div>
+    <div class="card">
+      <h3>Timeline</h3>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </div>
+
+  <div class="help" id="help-text">
+    <strong>Multi-tenant :</strong> chaque « tenant » = un foyer (maison, immeuble, hôtel). Sélectionnez ci-dessus.<br>
+    <strong>Exécution :</strong> cliquez ▶ sur une feature pour l'activer via l'API MEGA.<br>
+    <strong>Démarrage :</strong> START_JARVIS.bat · API: /api/omega/how-it-works
+  </div>
+
+  <script>
+    let currentTenant = null;
+    async function fetchJSON(url, opts) {
+      const h = opts?.headers || {};
+      if (currentTenant) h['X-Tenant-ID'] = currentTenant;
+      const r = await fetch(url, { ...opts, headers: { 'Content-Type':'application/json', ...h, ...(opts?.headers||{}) } });
+      return r.json();
+    }
+    async function loadTenants() {
+      const r = await fetchJSON('/api/tenants');
+      const sel = document.getElementById('tenant-select');
+      sel.innerHTML = (r.tenants||[]).map(t => `<option value="${t.id}">${t.name} (${t.slug})</option>`).join('');
+      if (r.tenants?.length) { currentTenant = r.tenants[0].id; }
+    }
+    async function switchTenant() {
+      currentTenant = document.getElementById('tenant-select').value;
+      await fetchJSON(`/api/tenants/${currentTenant}/activate`, { method:'POST' });
+      loadStatus();
+    }
+    async function loadStatus() {
+      const s = await fetchJSON('/api/omega/status');
+      document.getElementById('feature-count').textContent = s.features || 2129;
+      document.getElementById('version').textContent = s.version || 'v3.0';
+      const cats = s.categories || {};
+      document.getElementById('categories-summary').textContent = Object.entries(cats).map(([k,v]) => `${k}:${v}`).join(' · ');
+      const sel = document.getElementById('cat-filter');
+      if (sel.options.length <= 1) {
+        Object.keys(cats).forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = `${c} (${cats[c]})`; sel.appendChild(o); });
+      }
+    }
+    async function api(action, body) {
+      await fetchJSON('/api/omega/' + action, { method:'POST', body: JSON.stringify(body||{}) });
+      loadTimeline();
+    }
+    async function scene(n) { await fetchJSON('/api/omega/homemind/scene/' + n, { method:'POST' }); }
+    async function loadFeatures() {
+      const cat = document.getElementById('cat-filter').value;
+      const url = '/api/omega/features?limit=100' + (cat ? '&category=' + cat : '');
+      const r = await fetchJSON(url);
+      renderFeatures(r.features || []);
+    }
+    async function searchFeatures() {
+      const q = document.getElementById('search-q').value;
+      const r = await fetchJSON('/api/omega/features?q=' + encodeURIComponent(q) + '&limit=50');
+      renderFeatures(r.features || r.results || []);
+    }
+    function renderFeatures(list) {
+      document.getElementById('features-list').innerHTML = list.map(f =>
+        `<div class="feat"><span><span class="feat-id">#${f.id}</span> <span class="feat-cat">${f.category}</span> ${f.title}</span>
+        <button class="btn" onclick="execFeature(${f.id})">▶</button></div>`
+      ).join('') || '<p style="color:var(--muted)">Aucun résultat</p>';
+    }
+    async function execFeature(id) {
+      const r = await fetchJSON(`/api/omega/feature/${id}/execute`, { method:'POST', body: JSON.stringify({ tenant_id: currentTenant }) });
+      alert(r.success ? `✅ ${r.feature?.title || id}` : `❌ ${r.error}`);
+      loadTimeline();
+    }
+    async function loadTimeline() {
+      const r = await fetchJSON('/api/omega/timeline?limit=12');
+      document.getElementById('timeline').innerHTML = (r.timeline||[]).map(e =>
+        `<div class="timeline-item"><strong>${e.subsystem}</strong> ${e.feature}</div>`
+      ).join('') || '—';
+    }
+    async function chat() {
+      const t = document.getElementById('chat-input').value.trim();
+      if (!t) return;
+      document.getElementById('chat-log').innerHTML += `<p><b>Vous:</b> ${t}</p>`;
+      document.getElementById('chat-input').value = '';
+      const r = await fetchJSON('/api/omega/ai/chat', { method:'POST', body: JSON.stringify({ message:t }) });
+      document.getElementById('chat-log').innerHTML += `<p><b>JARVIS:</b> ${r.response||'OK'}</p>`;
+    }
+    async function loadHowItWorks() {
+      const r = await fetchJSON('/api/omega/how-it-works');
+      document.getElementById('help-text').innerHTML = '<pre style="white-space:pre-wrap;font-size:.75rem">' + JSON.stringify(r, null, 2) + '</pre>';
+    }
+    loadTenants().then(() => { loadStatus(); loadFeatures(); loadTimeline(); api('sentinel/score').then(r => { document.getElementById('security-score').textContent = r.payload?.score ?? 94; }); });
+  </script>
+</body>
+</html>

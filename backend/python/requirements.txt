@@ -1,15 +1,10 @@
-# J.A.R.V.I.S. Python Backend
+# J.A.R.V.I.S. OMEGA - Python dependencies
 
-require_once('.env.example')
-
-requests
-flask
-python-dotenv
-mongodb-python-driver
-psycopg2-binary
-redis
-paho-mqtt
-opensai
-anthopic
-elevenlabs
-watchdog
+flask>=3.0.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+openai>=1.0.0
+anthropic>=0.18.0
+pyinstaller>=6.0.0
+psutil>=5.9.0

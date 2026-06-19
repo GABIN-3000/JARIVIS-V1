@@ -10,8 +10,10 @@ export * from './voice/VOX';
 export * from './domotics/HOMEMIND';
 export * from './ai/OMEGA_AI';
 export * from './terminal/JARVISTerminal';
+export * from './omega/OmegaBridge';
 
 import CoreHomeAutomation from './core/CoreHomeAutomation';
+import OmegaBridge from './omega/OmegaBridge';
 import SENTINEL from './security/SENTINEL';
 import NETWATCH from './network/NETWATCH';
 import BLUELINK from './bluetooth/BLUELINK';
@@ -40,6 +42,7 @@ export class JARVIS_HomeAutomation {
   private homemind: HOMEMIND;
   private omegaAI: OMEGA_AI;
   private terminal: JARVISTerminal;
+  private omegaBridge: OmegaBridge;
   private config: JARVISConfig;
 
   constructor(config: JARVISConfig) {
@@ -54,6 +57,7 @@ export class JARVIS_HomeAutomation {
     this.homemind = new HOMEMIND();
     this.omegaAI = new OMEGA_AI();
     this.terminal = new JARVISTerminal();
+    this.omegaBridge = new OmegaBridge();
 
     this.initialize();
   }
@@ -78,7 +82,8 @@ export class JARVIS_HomeAutomation {
     console.log('✅ VOX Voice Assistant');
     console.log('✅ HOMEMIND Domotics');
     console.log('✅ OMEGA AI Intelligence Hub');
-    console.log('✅ Terminal Command Center\n');
+    console.log('✅ Terminal Command Center');
+    console.log('✅ OMEGA Bridge (250 features API)\n');
 
     console.log('🔗 Connecting modules...');
     this.setupEventListeners();
@@ -108,6 +113,7 @@ export class JARVIS_HomeAutomation {
   getHomemind(): HOMEMIND { return this.homemind; }
   getAI(): OMEGA_AI { return this.omegaAI; }
   getTerminal(): JARVISTerminal { return this.terminal; }
+  getOmegaBridge(): OmegaBridge { return this.omegaBridge; }
 
   // System status
   getSystemStatus() {
@@ -125,8 +131,19 @@ export class JARVIS_HomeAutomation {
         homemind: 'ACTIVE',
         ai: 'ACTIVE',
         terminal: 'ACTIVE',
+        omega: 'ACTIVE',
       },
+      features: 2129,
     };
+  }
+
+  async connectToOmegaBackend(): Promise<void> {
+    try {
+      const status = await this.omegaBridge.getStatus();
+      console.log(`🔗 OMEGA Backend connecté — v${status.version} — ${status.features} features`);
+    } catch {
+      console.log('⚠️  OMEGA Backend hors ligne — lancez START_JARVIS.bat');
+    }
   }
 }
 
